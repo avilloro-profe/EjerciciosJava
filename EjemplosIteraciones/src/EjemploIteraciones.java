@@ -8,9 +8,7 @@ public class EjemploIteraciones {
 		System.out.println("introduce número: ");
 		Scanner teclado = new Scanner(System.in);
 		n = teclado.nextInt();
-		
 		for(int i = 2;i <=n;i++) {
-			System.out.println(i);
 			if(i%2 == 0) {
 				System.out.println(i);
 			}

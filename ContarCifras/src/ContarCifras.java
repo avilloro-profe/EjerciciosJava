@@ -12,13 +12,20 @@ public class ContarCifras {
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
 		int num;
-		int cifras=0;
 		Scanner teclado = new Scanner(System.in);
 		System.out.println("Introduce un número entero");
 		num = teclado.nextInt();
+		int aux = num /10 ;
+		int cont = 1;
 		// TODO: Contamos cifras del número
 		
-		System.out.println("El número tiene " + cifras +" cifras");
+		while(aux != 0) {
+			aux /= 10;
+			cont++;
+			
+		}
+		
+		System.out.println("El número tiene " + cont +" cifras");
 		
 		teclado.close();
 	}

@@ -67,21 +67,26 @@ public class Ejercicio1_funciones {
 	}
 
 	public static String[] creaPares(String[] palabras) {
-		String[] devolver = null;
+		String[] pares;
+		int contador = 0;
 
-		// 1. Necesito conocer el tamaño del array
-		for (int j = 0; j < palabras.length; j++) {
-			// No se como hacerlo, pero par es que tenga
-			// longitud par, ó %2 ==0
+		// 1. Necesito conocer el tamaño del array a devolver (pares)
+		for (int i = 0; i < palabras.length; i++) {
+			if(palabras[i].length() %2 ==0) {
+				contador++;
+			}
 		}
-
-		// 2. Necesito rellenar el array
-		for (int j = 0; j < palabras.length; j++) {
-			// No sé como hacerlo
+		pares = new String[contador];
+		
+		// 2. Necesito rellenar el array a devolver (pares)
+		int posicion = 0;
+		for (int i = 0; i < palabras.length; i++) {
+			if(palabras[i].length() %2 ==0) {
+				pares[posicion] = palabras[i];
+				posicion++;
+			}
 		}
-
-		return devolver;
-
+		return pares;
 	}
 
 	/**
