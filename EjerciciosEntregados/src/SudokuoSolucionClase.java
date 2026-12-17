@@ -1,4 +1,5 @@
 import java.util.Arrays;
+import java.util.Iterator;
 
 public class SudokuoSolucionClase {
 
@@ -8,6 +9,13 @@ public class SudokuoSolucionClase {
 		}
 	}
 
+	/**
+	 * dada una matriz m y una columna c, me devuelve un vector que
+	 * representa esa columna
+	 * @param m matriz de entrada
+	 * @param número de columna a devolver
+	 * @return vector que representa la columna
+	 */
 	public static int[] columna(int[][] m, int c) {
 		int[] v = new int[m.length]; // la longintud de la columna es el número de filas que tengo
 		for (int i = 0; i < m.length; i++) {
@@ -18,7 +26,7 @@ public class SudokuoSolucionClase {
 	
 	/**
 	 * Dado un vector que representa una fila, columna o cuadrante de una matriz, 
-	 * comprobar si tiene elementos válidos de un soduko. Funciona para cualquier tipo 
+	 * comprobar si tiene elementos repetidos. Funciona para cualquier tipo 
 	 * de vector
 	 * @param v
 	 * @return
@@ -50,6 +58,23 @@ public class SudokuoSolucionClase {
 	}
 	
 	
+	/**
+	 * Dado un vector que representa una fila, columna o cuadrante de una matriz, 
+	 * comprobar si tiene elementos repetidos. Funciona para cualquier tipo 
+	 * de vector
+	 * @param v
+	 * @return
+	 */
+	public static boolean repetidosv3(int[] v) {
+		int[] aux = v; // Para no modificar v
+		Arrays.sort(aux);
+		for (int i = 0; i < aux.length -1 ; i++) {
+			if(aux[i] == aux[i+1]) return false;
+		}
+		return false; 
+	}
+	
+	
 	public static int[] cuadranteAVector(int[][] m, int fi, int ci){
 		int[] v = new int[9];
 		int ind = 0;
@@ -62,6 +87,25 @@ public class SudokuoSolucionClase {
 		}
 		return v; 
 	}
+	
+	public static boolean sudokuCorrecto(int[][] m ) {
+		//TODO: implementar
+		//Si al pasar por todas las filas no se repite ningún elemento
+		for (int i = 0; i < m.length; i++) {
+			if(repetidos(m[i])) return false;
+		}
+		// Si al pasar por todas las columnas no se repite ningún elemento
+		for (int i = 0; i < m[0].length; i++) {
+			if(repetidos(columna(m,i))) return false;
+		}
+//		Si al pasar por todos los cuadrantes no se repite ningún elemento
+		for (int i = 0; i < 3; i++) {
+			for (int j = 0; j < 3; j++) {
+				if(repetidos(cuadranteAVector(m,i*3,j*3))) return false;
+			}
+		}
+		return true; 
+	}
 
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
@@ -71,24 +115,11 @@ public class SudokuoSolucionClase {
 				{ 1, 5, 8, 6, 4, 2, 3, 9, 7 }, { 3, 8, 1, 2, 6, 5, 7, 4, 9 }, { 5, 6, 2, 9, 7, 4, 8, 3, 1 },
 				{ 4, 7, 9, 1, 8, 3, 6, 5, 2 } };
 		
-		System.out.println("=========== Muestro matriz  1=============");
-		mostrarMatriz(solucion);
-		repetidosv2(solucion[0]);
-		System.out.println("=========== Muestro matriz  2=============");
-		mostrarMatriz(solucion);
-		System.out.println("=========== Muestro columna =============");
-		System.out.println(Arrays.toString(columna(solucion, 6)));
-		
-		
-		System.out.println("=========== Muestro condiciones =============");
-		System.out.println(repetidos(solucion[4]));
-		
-		System.out.println(repetidos(columna(solucion, 4)));
-		
-		System.out.println(repetidos(cuadranteAVector(solucion, 0,0)));
-		System.out.println(repetidos(cuadranteAVector(solucion, 0,3)));
-		System.out.println(repetidos(cuadranteAVector(solucion, 6,3)));
-		System.out.println(repetidos(cuadranteAVector(solucion, 1,1)));
+		if(sudokuCorrecto(solucion)) {
+			System.out.println("Sudoku valido");
+		}else {
+			System.out.println("Sudoku no valido");
+		}
 		
 	}
 
